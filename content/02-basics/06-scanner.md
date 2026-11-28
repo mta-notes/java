@@ -4,9 +4,8 @@ group: "יסודות השפה"
 description: "קריאת קלט מהמקלדת, ולמה כמעט תמיד עדיף nextLine."
 ---
 
-## [!bug] הכרות עם Scanner
+## הכרות עם Scanner
 
-==🔴צריך למחוק את הקוד של ניהול שגיאות אקספשן כי עוד לא למדנו את זה !!! ניבניב ==
 `Scanner` היא מחלקה שמגיעה מה-JDK, שמאפשרת לקרוא קלט ממקורות שונים - אנחנו נשתמש בה כאן כדי לקרוא קלט מהמקלדת, וזה בעיקר ישרת אתכם בתרגיל שבו תצטרכו לבנות אפליקציית קונסול שקוראת מידע מהמשתמש.
 
 כדי להשתמש בו, יוצרים מופע שלו בתוך `main`, ומעבירים לו את המקור שממנו יימשך המידע. אנחנו מכירים כבר את `System.out`, שדרכו אנחנו כותבים מידע למסך - ובאופן דומה, יש שדה `public static` נוסף במחלקה `System` בשם `in`, שמייצג את המקלדת ומאפשר לקרוא ממנה מידע:
@@ -20,20 +19,13 @@ Scanner scanner = new Scanner(System.in);
 ```java
 Scanner scanner = new Scanner(System.in);
 
-int userIntegerInput = 0;
-boolean validInput;
-
-do {
+System.out.print("Enter an integer: ");
+while (!scanner.hasNextInt()) {
+    System.out.println("This is not a number!!!");
+    scanner.nextLine(); // throw away what the user typed
     System.out.print("Enter an integer: ");
-    try {
-        userIntegerInput = scanner.nextInt();
-        validInput = true;
-    } catch (InputMismatchException exception) {
-        System.out.println("This is not a number!!!");
-        validInput = false;
-        System.out.println(scanner.nextLine());
-    }
-} while (validInput == false);
+}
+int userIntegerInput = scanner.nextInt();
 
 System.out.print("Enter a double: ");
 double d = scanner.nextDouble();
@@ -44,7 +36,7 @@ String str = scanner.next();
 System.out.println("int = " + userIntegerInput + ", double = " + d + ", string = " + str);
 ```
 
-שימו לב ללולאת ה-`do`/`while`: כל עוד הקלט לא תקין, נחזור ונבקש מהמשתמש מספר חדש, ולא נצא מהלולאה עד שבאמת נצליח לקרוא מספר שלם תקין. זו דוגמה יפה לכך שקוד יכול "ליפול" בתוכו על תקלה, ועדיין להמשיך ולהריץ את התוכנית הלאה בלי לקרוס. שימו לב גם שהמתודות `nextInt`, `nextDouble` וכן הלאה הן מתודות חוסמות (blocking) - הריצה של התוכנית לא תמשיך עד שהמשתמש יזין ערך וילחץ Enter. ברירת המחדל להפרדה בין ערכים היא רווח.
+שימו לב ללולאת ה-`while`: המתודה `hasNextInt` בודקת אם מה שהמשתמש הקליד הוא מספר שלם, בלי לקרוא אותו בפועל. כל עוד הקלט לא תקין, זורקים את השורה עם `nextLine` ומבקשים מהמשתמש מספר חדש, ולא יוצאים מהלולאה עד שבאמת יש מספר שלם תקין לקרוא. ככה בודקים את הקלט מראש, והתוכנית לא קורסת על `InputMismatchException`. יש גם דרך שנייה: לנסות לקרוא, ולתפוס את החריגה אם היא נזרקת. נכיר אותה כשנלמד על [[03-oop/07-exceptions|Exceptions]]. שימו לב גם שהמתודות `nextInt`, `nextDouble` וכן הלאה הן מתודות חוסמות (blocking) - הריצה של התוכנית לא תמשיך עד שהמשתמש יזין ערך וילחץ Enter. ברירת המחדל להפרדה בין ערכים היא רווח.
 
 ---
 
