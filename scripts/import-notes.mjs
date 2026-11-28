@@ -9,11 +9,12 @@
 // כל קובץ ב"קבצים סופיים" הוא נושא באתר. מה הסקריפט עושה לכל נושא:
 //   - מדלג על מה שלפני הפרק הראשון: עמוד השער, תוכן העניינים והקרדיט;
 //   - מפצל לעמוד לכל כותרת # (פרק), ובנוסף בכל כותרת ## שב-splits (פרק ארוך שמתחלק לשניים);
-//   - מתקן קישורים פנימיים ([[#כותרת]]) כך שיצביעו לעמוד הנכון;
+//   - מתקן קישורים פנימיים ([[#כותרת]], וגם [[1 Basic#כותרת]] לסיכום אחר) כך שיצביעו לעמוד הנכון;
+//   - מוריד הערות לעצמך שכתובות כ-==🔴…== (הן נשארות ב-Obsidian);
 //   - מוסיף בסוף העמוד "ראו גם", אם יש לו קישורים ב-RELATED;
 //   - מעתיק את התמונות שהעמודים מציגים ל-content/images.
 //
-// בסוף הוא מדפיס "דברים לבדוק": קישורים שבורים, תמונות חסרות, הערות לעצמך שסימנת ב-🔴,
+// בסוף הוא מדפיס "דברים לבדוק": קישורים שבורים, תמונות חסרות, הערות לעצמך שהורדו,
 // וקבצים ב"קבצים סופיים" שיש בהם תוכן אבל הם עוד לא ב-TOPICS.
 //
 // להוסיף נושא חדש: מוסיפים ל-TOPICS שורה עם dir, title ו-file, ומריצים. בלי pages,
@@ -149,6 +150,9 @@ const topics = TOPICS.map((topic) => {
 
 for (const topic of topics) for (const chapter of topic.chapters) chapter.slug = `${topic.dir}/${chapter.slug}`
 
+// שם הקובץ בלי .md → הנושא, בשביל קישורים בין סיכומים.
+const topicByName = new Map(topics.map((t) => [t.file.replace(/\.md$/, ""), t]))
+
 // קבצים ב"קבצים סופיים" שיש בהם תוכן, ועוד לא נכנסו לאתר.
 const imported = new Set(TOPICS.map((t) => t.file))
 for (const name of readdirSync(finalDir).sort((a, b) => parseInt(a) - parseInt(b))) {
@@ -198,9 +202,9 @@ for (const topic of topics) {
   for (const chapter of topic.chapters) {
     let body = chapter.lines.join("\n")
     body = obsidianOnly(body)
+    body = removeNotes(body, chapter)
     body = outsideCode(body, (text) => fixLinks(text, topic, chapter))
     body = collectImages(body, chapter)
-    findNotes(body, chapter)
     body = body.replace(/\n{3,}/g, "\n\n").trim()
     body += related(chapter.slug)
 
@@ -240,16 +244,18 @@ function outsideCode(body, fn) {
 }
 
 // [[#כותרת|טקסט]] מצביע לסיכום כולו. אחרי הפיצול, כל קישור מקבל את הכתובת של העמוד
-// שבו הכותרת נמצאת.
+// שבו הכותרת נמצאת. גם קישור לסיכום אחר שכבר באתר עובד: [[1 Basic#Packages|טקסט]].
 function fixLinks(text, topic, chapter) {
   return text.replace(/(!?)\[\[([^\]|#]*)(#[^\]|]+)?(\|[^\]]*)?\]\]/g, (all, embed, target, anchor, alias = "") => {
     if (embed) return all
-    if (target.trim() || !anchor) {
-      problems.push(`${chapter.slug}: קישור לקובץ אחר, ${all}`)
+    const other = target.trim() ? topicByName.get(target.trim()) : topic
+    if (!other) {
+      problems.push(`${chapter.slug}: קישור לקובץ שלא באתר, ${all}`)
       return alias ? alias.slice(1) : target
     }
+    if (!anchor) return `[[${other.chapters[0].slug}${alias || `|${target}`}]]`
     const heading = anchor.slice(1)
-    const found = topic.headings.get(normal(heading))
+    const found = other.headings.get(normal(heading))
     if (!found) {
       problems.push(`${chapter.slug}: לא נמצאה הכותרת, ${all}`)
       return alias ? alias.slice(1) : heading
@@ -270,11 +276,18 @@ function collectImages(body, chapter) {
   })
 }
 
-// הערות לעצמך (שורות עם 🔴) עולות לאתר כמו שהן, אז מזכירים לבדוק אותן.
-function findNotes(body, chapter) {
-  for (const line of body.split("\n")) {
-    if (line.includes("🔴")) problems.push(`${chapter.slug}: הערה לעצמך, ${line.trim().slice(0, 70)}…`)
-  }
+// הערות לעצמך: ==🔴…== נשאר ב-Obsidian ולא עולה לאתר, ומופיע ברשימת הדברים לבדוק.
+// 🔴 בלי == מסביב עולה לאתר כמו שהוא, אז מזכירים לבדוק גם אותו.
+function removeNotes(body, chapter) {
+  return body
+    .replace(/==🔴([^=]*)==[ \t]*\n?/g, (all, note) => {
+      problems.push(`${chapter.slug}: הערה לעצמך (לא עלתה לאתר), ${note.trim().slice(0, 60)}…`)
+      return ""
+    })
+    .replace(/^.*🔴.*$/gm, (line) => {
+      problems.push(`${chapter.slug}: 🔴 בלי == מסביב (עלה לאתר!), ${line.trim().slice(0, 60)}…`)
+      return line
+    })
 }
 
 function related(slug) {
