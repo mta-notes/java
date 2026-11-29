@@ -9,12 +9,12 @@ const site = await createSite({
   name: "פיתוח תוכנה מבוסס ג'אווה",
   repository,
   baseUrl: "mta-notes.github.io/java",
-  // כוס קפה, על כתום.
-  icon: "coffee",
-  color: "#c2410c",
+  // הלוגו של ג'אווה (Devicon, MIT), על אדום.
+  icon: "icon.svg",
+  color: "#dc2626",
 
   hero: {
-    eyebrow: "סיכומי הקורס, סמסטר קיץ 2026",
+    eyebrow: "תמלולי הקורס, סמסטר קיץ 2026",
     title: "ג'אווה,",
     titleAccent: "מהקוד ועד ה־JVM.",
     lead: "מה קורה מאחורי הקלעים, היסודות של השפה, תכנות מונחה עצמים, קולקשנים וג'נריקס. כל החומר של הקורס, מסודר לפי נושאים, עם חיפוש ומצב כהה.",
