@@ -1,6 +1,7 @@
 ---
 title: "Exceptions"
 group: "תכנות מונחה עצמים"
+topic: 3
 description: "try, catch ו־finally, checked מול unchecked, וזריקת חריגות משלכם."
 ---
 

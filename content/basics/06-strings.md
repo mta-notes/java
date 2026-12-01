@@ -1,6 +1,7 @@
 ---
 title: "מחרוזות"
 group: "יסודות השפה"
+topic: 2
 description: "ה־String Table, ולמה מחרוזות הן Immutable."
 ---
 

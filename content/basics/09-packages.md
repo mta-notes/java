@@ -1,6 +1,7 @@
 ---
 title: "Packages"
 group: "יסודות השפה"
+topic: 2
 description: "מה זה package, הגדרה ויבוא, וה־Default Package."
 ---
 

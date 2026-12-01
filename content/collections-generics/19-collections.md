@@ -1,6 +1,7 @@
 ---
 title: "קולקשנים"
 group: "קולקשנים וג'נריקס"
+topic: 4
 description: "מהו קולקשן, המוטיבציה לג'נריקס, ArrayList, HashSet ו־HashMap, equals עם hashCode, ומיון."
 ---
 

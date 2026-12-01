@@ -1,6 +1,7 @@
 ---
 title: "Casting"
 group: "תכנות מונחה עצמים"
+topic: 3
 description: "מה זה Casting, ולמה הוא צריך להדליק נורה אדומה."
 ---
 

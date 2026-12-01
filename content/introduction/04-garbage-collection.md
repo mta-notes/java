@@ -1,6 +1,7 @@
 ---
 title: "Garbage Collection"
 group: "הקדמות וחפירות"
+topic: 1
 description: "Reference Counting, Trace by Reachability, עצירת התוכנית, Compaction ו־Generational."
 ---
 

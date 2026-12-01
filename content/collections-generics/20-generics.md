@@ -1,6 +1,7 @@
 ---
 title: "ג'נריקס לעומק"
 group: "קולקשנים וג'נריקס"
+topic: 4
 description: "Type Erasure, מתודות גנריות, טיפוסים חסומים, ירושה ו־Wildcards."
 ---
 

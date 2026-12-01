@@ -1,6 +1,7 @@
 ---
 title: "Enums"
 group: "תכנות מונחה עצמים"
+topic: 3
 description: "הסינטקס, ו־Enum כמחלקה לכל דבר."
 ---
 

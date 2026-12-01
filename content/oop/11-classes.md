@@ -1,6 +1,7 @@
 ---
 title: "מחלקות"
 group: "תכנות מונחה עצמים"
+topic: 3
 description: "מבנה של מחלקה, new, ערכי ברירת מחדל ו־null, השמה, == מול equals ו־final."
 ---
 

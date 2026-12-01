@@ -1,6 +1,7 @@
 ---
 title: "טיפוסי נתונים"
 group: "יסודות השפה"
+topic: 2
 description: "פרימיטיביים, Wrapper Classes ו־Boxing, דיוק עם BigDecimal, והעברת פרמטרים."
 ---
 

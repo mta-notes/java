@@ -1,6 +1,7 @@
 ---
 title: "Interfaces"
 group: "תכנות מונחה עצמים"
+topic: 3
 description: "מה זה אינטרפייס, Comparable, ושתי דוגמאות מסכמות."
 ---
 

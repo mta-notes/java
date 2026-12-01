@@ -1,6 +1,7 @@
 ---
 title: "מתודות"
 group: "תכנות מונחה עצמים"
+topic: 3
 description: "Constructors, this, מספר משתנה של ארגומנטים, Access Modifiers, static ו־Metaspace."
 ---
 
