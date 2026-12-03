@@ -2,6 +2,6 @@
 // (quartz-hebrew, scripts/import-notes.mjs), שההסבר המלא בראשו.
 
 export default {
-  // איפה הכספת. אפשר לעקוף בארגומנט לסקריפט או ב-NOTES_DIR.
-  vault: "~/Library/CloudStorage/OneDrive-Personal/Computer Science/ת ארכיון קורסים/Java/Java BOOK",
+  // הכספת, בתוך הריפו. את התיקייה הזו פותחים ב-Obsidian.
+  vault: "java-notes",
 }
