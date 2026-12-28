@@ -215,7 +215,7 @@ http://www.example.com/home.html
 ```mermaid
 flowchart TD
     IP["IP address אחד, פורט 80"] --> H{"קורא את ה-Host header"}
-    H -->|"Host: www.example.com"| S1["השרת הראשי"]
+    H -->|"Host: www\.example.com"| S1["השרת הראשי"]
     H -->|"Host: mail.example.com"| S2["שרת המיילים"]
     H -->|"Host: shop.example.com"| S3["שרת החנות"]
 ```

@@ -23,8 +23,8 @@ sequenceDiagram
     participant T as Session Table (server side)
     C->>S: first request
     S->>T: create session, generate unique id
-    S-->>C: Set-Cookie: JSESSIONID=<guid>
-    C->>S: next request + Cookie: JSESSIONID=<guid>
+    S-->>C: Set-Cookie: JSESSIONID=#lt;guid#gt;
+    C->>S: next request + Cookie: JSESSIONID=#lt;guid#gt;
     S->>T: look up the session by id
     T-->>S: session object with all the data
     S-->>C: response based on the stored data

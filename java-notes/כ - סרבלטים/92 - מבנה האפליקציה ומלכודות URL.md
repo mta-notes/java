@@ -104,7 +104,7 @@ http://localhost:8080/numberiada/dashboard?name=xy
 
 ```mermaid
 flowchart TD
-    U["http://localhost:8080/numberiada/dashboard?name=xy"] --> H{"host:port matches Tomcat?"}
+    U["http:\//localhost:8080/numberiada/dashboard?name=xy"] --> H{"host:port matches Tomcat?"}
     H -->|yes| CP["/numberiada/dashboard?name=xy"]
     CP --> M1{"is there an app named /numberiada ?"}
     M1 -->|no| E1[404]

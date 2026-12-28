@@ -24,7 +24,7 @@ URL מורכב משלושה חלקים.
 
 ```mermaid
 flowchart LR
-    A["http://"] --> B["www.google.com"] --> C[":80"] --> D["/search?q=cat"]
+    A["http://"] --> B["www\.google.com"] --> C[":80"] --> D["/search?q=cat"]
     A -.- A1["Protocol"]
     B -.- B1["Hostname / Domain"]
     C -.- C1["Port"]
