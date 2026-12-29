@@ -9,7 +9,7 @@ const site = await createSite({
   name: "פיתוח תוכנה מבוסס ג'אווה",
   repository,
   baseUrl: "mta-notes.github.io/java",
-  // הלוגו של ג'אווה (Devicon, MIT), על אדום.
+  // הלוגו של ג'אווה, בקו בסגנון Lucide, על אדום.
   icon: "icon.svg",
   color: "#dc2626",
 
